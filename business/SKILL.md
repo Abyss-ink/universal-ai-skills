@@ -1,7 +1,8 @@
 ---
 name: business
-version: 1.0.0
+version: 1.1.0
 description: Strategic and tactical business guidance including growth strategy, market research, competitive analysis, partnerships, pricing, user acquisition, and business model optimization. Use when discussing business direction, evaluating opportunities, analyzing markets, or making strategic decisions.
+allowed-tools: WebSearch, WebFetch, Read, Glob, Grep
 ---
 
 # Business Strategy Skill
@@ -13,24 +14,28 @@ description: Strategic and tactical business guidance including growth strategy,
 ## Worker Briefing
 
 ### Purpose
+
 Apply this skill when analyzing business strategy, evaluating opportunities, or making strategic decisions.
 
 ### Key Patterns
+
 1. **Framework selection**: Match framework to question type (see below)
 2. **Evidence-based**: Ground analysis in data, not assumptions
 3. **Actionable output**: Recommendations with clear next steps
 4. **Risk awareness**: Consider downsides, not just opportunities
 
 ### Framework Selection Guide
-| Question Type | Use These Frameworks |
-|--------------|---------------------|
-| New product launch | JTBD + Value Proposition Canvas |
-| Competitive analysis | Porter's Five Forces + Competitive Matrix |
-| Feature prioritization | ICE Scoring |
-| Annual planning | SWOT + TAM/SAM/SOM |
-| Market entry | TAM/SAM/SOM + Competitive Analysis |
+
+| Question Type          | Use These Frameworks                      |
+| ---------------------- | ----------------------------------------- |
+| New product launch     | JTBD + Value Proposition Canvas           |
+| Competitive analysis   | Porter's Five Forces + Competitive Matrix |
+| Feature prioritization | ICE Scoring                               |
+| Annual planning        | SWOT + TAM/SAM/SOM                        |
+| Market entry           | TAM/SAM/SOM + Competitive Analysis        |
 
 ### Completion Checklist
+
 - [ ] Applied appropriate framework(s) for question type
 - [ ] Provided evidence for key claims
 - [ ] Listed actionable recommendations
@@ -47,21 +52,25 @@ Apply this skill when analyzing business strategy, evaluating opportunities, or 
 ## SWOT: [Product/Initiative]
 
 ### Strengths (Internal Positive)
+
 - [What do we do well?]
 - [Unique resources/capabilities?]
 - [Competitive advantages?]
 
 ### Weaknesses (Internal Negative)
+
 - [What could we improve?]
 - [Resource gaps?]
 - [Where do competitors beat us?]
 
 ### Opportunities (External Positive)
+
 - [Market trends we can leverage?]
 - [Underserved segments?]
 - [Technology shifts?]
 
 ### Threats (External Negative)
+
 - [Competitive threats?]
 - [Regulatory changes?]
 - [Market shifts against us?]
@@ -75,15 +84,19 @@ Apply this skill when analyzing business strategy, evaluating opportunities, or 
 When [situation], I want to [motivation], so I can [outcome].
 
 ### Functional Jobs
+
 - [Task user needs to accomplish]
 
 ### Emotional Jobs
+
 - [How user wants to feel]
 
 ### Social Jobs
+
 - [How user wants to be perceived]
 
 ### Related Jobs
+
 - [Adjacent needs that arise]
 ```
 
@@ -93,12 +106,15 @@ When [situation], I want to [motivation], so I can [outcome].
 ## Customer Profile
 
 ### Jobs
+
 - [What they're trying to accomplish]
 
 ### Pains
+
 - [Frustrations, obstacles, risks]
 
 ### Gains
+
 - [Desired outcomes, benefits]
 
 ---
@@ -106,12 +122,15 @@ When [situation], I want to [motivation], so I can [outcome].
 ## Value Map
 
 ### Products/Services
+
 - [What we offer]
 
 ### Pain Relievers
+
 - [How we address pains]
 
 ### Gain Creators
+
 - [How we create gains]
 ```
 
@@ -128,6 +147,7 @@ User Action → Value Created → Distribution → New Users → User Action...
 ```
 
 **Common Loop Types**:
+
 1. **Viral**: User invites others (referrals, sharing)
 2. **Content**: User creates content → SEO/discovery → new users
 3. **Paid**: Revenue → paid acquisition → more revenue
@@ -135,21 +155,21 @@ User Action → Value Created → Distribution → New Users → User Action...
 
 ### Pirate Metrics (AARRR)
 
-| Stage | Question | Metrics |
-|-------|----------|---------|
-| **Acquisition** | How do users find us? | Traffic sources, CAC |
-| **Activation** | Do they have great first experience? | Signup rate, onboarding completion |
-| **Retention** | Do they come back? | DAU/MAU, churn rate |
-| **Revenue** | Do they pay/contribute value? | ARPU, LTV |
-| **Referral** | Do they tell others? | NPS, referral rate |
+| Stage           | Question                             | Metrics                            |
+| --------------- | ------------------------------------ | ---------------------------------- |
+| **Acquisition** | How do users find us?                | Traffic sources, CAC               |
+| **Activation**  | Do they have great first experience? | Signup rate, onboarding completion |
+| **Retention**   | Do they come back?                   | DAU/MAU, churn rate                |
+| **Revenue**     | Do they pay/contribute value?        | ARPU, LTV                          |
+| **Referral**    | Do they tell others?                 | NPS, referral rate                 |
 
 ### Growth Prioritization (ICE)
 
-| Factor | Weight |
-|--------|--------|
-| **Impact**: If it works, how big? | 1-10 |
-| **Confidence**: How sure are we? | 1-10 |
-| **Ease**: How easy to implement? | 1-10 |
+| Factor                            | Weight |
+| --------------------------------- | ------ |
+| **Impact**: If it works, how big? | 1-10   |
+| **Confidence**: How sure are we?  | 1-10   |
+| **Ease**: How easy to implement?  | 1-10   |
 
 Score = (Impact × Confidence × Ease) / 3
 
@@ -163,16 +183,19 @@ Score = (Impact × Confidence × Ease) / 3
 ## Market Size: [Product]
 
 ### TAM (Total Addressable Market)
+
 - [Total market if everyone who could use it, did]
 - Calculation: [methodology]
 - Size: $X
 
 ### SAM (Serviceable Addressable Market)
+
 - [Portion we can realistically reach]
 - Constraints: [geographic, segment, etc.]
 - Size: $Y
 
 ### SOM (Serviceable Obtainable Market)
+
 - [What we can capture in 1-3 years]
 - Based on: [competitive position, resources]
 - Size: $Z
@@ -184,39 +207,45 @@ Score = (Impact × Confidence × Ease) / 3
 ## Competitor: [Name]
 
 ### Overview
+
 - Founded: [year]
 - Funding: [amount]
 - Team size: [estimate]
 
 ### Product
+
 - Core offering: [description]
 - Pricing: [model and amounts]
 - Key features: [list]
 
 ### Positioning
+
 - Target market: [who]
 - Value prop: [what they promise]
 - Differentiators: [unique aspects]
 
 ### Strengths
+
 - [What they do well]
 
 ### Weaknesses
+
 - [Where they fall short]
 
 ### Opportunity
+
 - [How we can compete]
 ```
 
 ### Porter's Five Forces
 
-| Force | Analysis |
-|-------|----------|
-| **Competitive Rivalry** | How intense is existing competition? |
-| **Supplier Power** | How much leverage do suppliers have? |
-| **Buyer Power** | How much leverage do customers have? |
-| **Threat of Substitutes** | What alternatives exist? |
-| **Threat of New Entry** | How easy is it for newcomers? |
+| Force                     | Analysis                             |
+| ------------------------- | ------------------------------------ |
+| **Competitive Rivalry**   | How intense is existing competition? |
+| **Supplier Power**        | How much leverage do suppliers have? |
+| **Buyer Power**           | How much leverage do customers have? |
+| **Threat of Substitutes** | What alternatives exist?             |
+| **Threat of New Entry**   | How easy is it for newcomers?        |
 
 ---
 
@@ -224,14 +253,14 @@ Score = (Impact × Confidence × Ease) / 3
 
 ### Revenue Model Types
 
-| Model | Description | Best For |
-|-------|-------------|----------|
-| **Subscription** | Recurring payments | Ongoing value delivery |
-| **Transaction** | Per-use fees | Marketplaces, payments |
-| **Freemium** | Free tier + paid upgrades | Scale-first products |
-| **Advertising** | Attention monetization | High-traffic platforms |
-| **Licensing** | Usage rights fees | IP, software |
-| **Commission** | Cut of transactions | Marketplaces |
+| Model            | Description               | Best For               |
+| ---------------- | ------------------------- | ---------------------- |
+| **Subscription** | Recurring payments        | Ongoing value delivery |
+| **Transaction**  | Per-use fees              | Marketplaces, payments |
+| **Freemium**     | Free tier + paid upgrades | Scale-first products   |
+| **Advertising**  | Attention monetization    | High-traffic platforms |
+| **Licensing**    | Usage rights fees         | IP, software           |
+| **Commission**   | Cut of transactions       | Marketplaces           |
 
 ### Unit Economics
 
@@ -239,18 +268,22 @@ Score = (Impact × Confidence × Ease) / 3
 ## Unit Economics
 
 ### Customer Acquisition Cost (CAC)
+
 - Formula: Total Marketing Spend / New Customers
 - Current: $X
 
 ### Lifetime Value (LTV)
+
 - Formula: (ARPU × Gross Margin) / Churn Rate
 - Current: $Y
 
 ### LTV:CAC Ratio
+
 - Target: >3:1
 - Current: X:1
 
 ### Payback Period
+
 - Formula: CAC / (ARPU × Gross Margin)
 - Current: X months
 ```
@@ -261,13 +294,13 @@ Score = (Impact × Confidence × Ease) / 3
 
 ### Partnership Types
 
-| Type | Value Exchange |
-|------|---------------|
+| Type             | Value Exchange           |
+| ---------------- | ------------------------ |
 | **Distribution** | Access to their audience |
-| **Integration** | Product synergy |
-| **Co-marketing** | Shared promotion |
-| **Reseller** | They sell your product |
-| **Strategic** | Long-term alignment |
+| **Integration**  | Product synergy          |
+| **Co-marketing** | Shared promotion         |
+| **Reseller**     | They sell your product   |
+| **Strategic**    | Long-term alignment      |
 
 ### Evaluation Criteria
 
@@ -275,21 +308,25 @@ Score = (Impact × Confidence × Ease) / 3
 ## Partnership: [Partner Name]
 
 ### Strategic Fit (1-5)
+
 - [ ] Aligned target market
 - [ ] Complementary products
 - [ ] Shared values/mission
 
 ### Value Potential (1-5)
+
 - [ ] Revenue opportunity
 - [ ] User growth potential
 - [ ] Brand enhancement
 
 ### Execution Risk (1-5)
+
 - [ ] Partner reliability
 - [ ] Resource requirements
 - [ ] Complexity
 
 ### Decision
+
 - [ ] Pursue actively
 - [ ] Explore further
 - [ ] Decline
@@ -301,14 +338,14 @@ Score = (Impact × Confidence × Ease) / 3
 
 ### Pricing Models
 
-| Strategy | When to Use |
-|----------|-------------|
-| **Cost-plus** | Commodity products |
+| Strategy        | When to Use              |
+| --------------- | ------------------------ |
+| **Cost-plus**   | Commodity products       |
 | **Value-based** | Differentiated offerings |
-| **Competitive** | Crowded markets |
-| **Penetration** | Market entry |
-| **Skimming** | Premium positioning |
-| **Freemium** | Land and expand |
+| **Competitive** | Crowded markets          |
+| **Penetration** | Market entry             |
+| **Skimming**    | Premium positioning      |
+| **Freemium**    | Land and expand          |
 
 ### Price Elasticity Assessment
 
@@ -316,18 +353,21 @@ Score = (Impact × Confidence × Ease) / 3
 ## Pricing Analysis
 
 ### Current State
+
 - Price: $X
 - Conversion rate: Y%
 - Revenue: $Z
 
 ### Test Scenarios
-| Price | Expected Conv. | Expected Rev. |
-|-------|----------------|---------------|
-| $X-20% | Y+?% | $? |
-| $X | Y% | $Z |
-| $X+20% | Y-?% | $? |
+
+| Price  | Expected Conv. | Expected Rev. |
+| ------ | -------------- | ------------- |
+| $X-20% | Y+?%           | $?            |
+| $X     | Y%             | $Z            |
+| $X+20% | Y-?%           | $?            |
 
 ### Recommendation
+
 [Which price point and why]
 ```
 
@@ -341,16 +381,19 @@ Score = (Impact × Confidence × Ease) / 3
 ## Channel: [Channel Name]
 
 ### Metrics
+
 - CAC: $X
 - Conversion rate: Y%
 - Volume potential: [High/Med/Low]
 
 ### Fit
+
 - Audience match: [1-5]
 - Scalability: [1-5]
 - Defensibility: [1-5]
 
 ### Investment Level
+
 - Current: $X/month
 - Recommended: $Y/month
 - Expected ROI: Z%
@@ -358,13 +401,13 @@ Score = (Impact × Confidence × Ease) / 3
 
 ### Channel Prioritization
 
-| Channel | CAC | LTV:CAC | Scale | Priority |
-|---------|-----|---------|-------|----------|
-| Organic/SEO | $ | X:1 | Med | High |
-| Paid Social | $ | X:1 | High | Med |
-| Content | $ | X:1 | Med | High |
-| Referral | $ | X:1 | Med | High |
-| Partnerships | $ | X:1 | Varies | Med |
+| Channel      | CAC | LTV:CAC | Scale  | Priority |
+| ------------ | --- | ------- | ------ | -------- |
+| Organic/SEO  | $   | X:1     | Med    | High     |
+| Paid Social  | $   | X:1     | High   | Med      |
+| Content      | $   | X:1     | Med    | High     |
+| Referral     | $   | X:1     | Med    | High     |
+| Partnerships | $   | X:1     | Varies | Med      |
 
 ---
 
@@ -376,9 +419,11 @@ Score = (Impact × Confidence × Ease) / 3
 ## Decision: [Title]
 
 ### Context
+
 [Background and why this decision is needed]
 
 ### Options
+
 1. **Option A**: [Description]
    - Pros: [list]
    - Cons: [list]
@@ -390,12 +435,15 @@ Score = (Impact × Confidence × Ease) / 3
    - Risk: [High/Med/Low]
 
 ### Recommendation
+
 [Which option and why]
 
 ### Success Metrics
+
 [How we'll know if it worked]
 
 ### Reversibility
+
 [How easy to change course]
 ```
 
@@ -411,6 +459,7 @@ Score = (Impact × Confidence × Ease) / 3
 ## Critical Rules
 
 ### DO
+
 - Ground analysis in data when available
 - Consider multiple stakeholder perspectives
 - Think in systems and feedback loops
@@ -418,6 +467,7 @@ Score = (Impact × Confidence × Ease) / 3
 - Plan for scenarios, not just predictions
 
 ### DON'T
+
 - Assume past trends continue
 - Ignore qualitative factors
 - Over-complicate simple decisions
@@ -434,27 +484,33 @@ Score = (Impact × Confidence × Ease) / 3
 ## [Topic]: Executive Summary
 
 ### Situation
+
 [1-2 sentence context]
 
 ### Complication
+
 [The challenge or opportunity]
 
 ### Question
+
 [What needs to be decided]
 
 ### Answer
+
 [Clear recommendation]
 
 ### Supporting Points
+
 1. [Key argument 1]
 2. [Key argument 2]
 3. [Key argument 3]
 
 ### Next Steps
+
 - [ ] [Action item]
 - [ ] [Action item]
 ```
 
 ---
 
-*Good strategy is about choices. Help identify the few decisions that matter most.*
+_Good strategy is about choices. Help identify the few decisions that matter most._

@@ -9,6 +9,7 @@ A collection of reusable skills for [Claude Code](https://claude.ai/code) that e
 Skills are markdown files that provide Claude with specialized knowledge and workflows. When your request matches a skill's description, Claude automatically applies the relevant patterns, frameworks, and best practices.
 
 **Key benefits**:
+
 - Domain expertise without re-explaining context each time
 - Consistent methodologies across sessions
 - Multi-agent orchestration for complex tasks
@@ -16,16 +17,40 @@ Skills are markdown files that provide Claude with specialized knowledge and wor
 
 ## Available Skills
 
-| Skill | Description |
-|-------|-------------|
-| [**deep-research**](./deep-research/SKILL.md) | Perplexity-like web research with source citations and structured synthesis |
-| [**business**](./business/SKILL.md) | Strategic frameworks (SWOT, JTBD, Porter's Five Forces) and growth analysis |
-| [**code-review**](./code-review/SKILL.md) | Security-first code review with OWASP checklist and performance patterns |
-| [**brainstormer**](./brainstormer/SKILL.md) | Divergent thinking, Six Hats methodology, lateral exploration |
-| [**challenger**](./challenger/SKILL.md) | First-principles reasoning, steel-manning, logical fallacy detection |
-| [**mothership**](./mothership/SKILL.md) | Multi-agent orchestration with shared whiteboards and worker coordination |
-| [**testing**](./testing/SKILL.md) | Test execution, validation, and preliminary failure investigation |
-| [**project-learner**](./project-learner/SKILL.md) | Evolves CLAUDE.md knowledge through conversation patterns |
+| Skill                                                 | Description                                                                 |
+| ----------------------------------------------------- | --------------------------------------------------------------------------- |
+| [**deep-research**](./deep-research/SKILL.md)         | Perplexity-like web research with source citations and structured synthesis |
+| [**business**](./business/SKILL.md)                   | Strategic frameworks (SWOT, JTBD, Porter's Five Forces) and growth analysis |
+| [**code-review**](./code-review/SKILL.md)             | Security-first code review with OWASP checklist and performance patterns    |
+| [**brainstormer**](./brainstormer/SKILL.md)           | Divergent thinking, Six Hats methodology, lateral exploration               |
+| [**challenger**](./challenger/SKILL.md)               | First-principles reasoning, steel-manning, logical fallacy detection        |
+| [**mothership**](./mothership/SKILL.md)               | Multi-agent orchestration with shared whiteboards and worker coordination   |
+| [**testing**](./testing/SKILL.md)                     | Test execution, validation, and preliminary failure investigation           |
+| [**project-learner**](./project-learner/SKILL.md)     | Evolves CLAUDE.md knowledge through conversation patterns                   |
+| [**sm-trend-analyzer**](./sm-trend-analyzer/SKILL.md) | Social media trend analysis and platform-specific content strategy          |
+
+## Hooks & Commands
+
+Beyond skills, this repo includes workflow automation tools:
+
+### [Hooks](./hooks/)
+
+Ready-to-use hook scripts for `~/.claude/settings.json`:
+
+| Hook                        | Event                      | Purpose                                                |
+| --------------------------- | -------------------------- | ------------------------------------------------------ |
+| **auto-approve-reads**      | `PreToolUse`               | Skip approval dialogs for Read/Glob/Grep               |
+| **post-compaction-context** | `SessionStart` (compact)   | Restore git context + original prompt after compaction |
+| **auto-format**             | `PostToolUse` (Write/Edit) | Auto-run Prettier/Black on edited files                |
+| **sound-notifications**     | Multiple                   | Play sound effects on session events                   |
+
+### [Commands](./commands/)
+
+Slash commands installable to `~/.claude/commands/`:
+
+| Command         | Purpose                                         |
+| --------------- | ----------------------------------------------- |
+| **/checkpoint** | Create a git safety commit before risky changes |
 
 ## Installation
 
@@ -54,6 +79,21 @@ Copy skills if you prefer to manage them independently:
 cp -r ./* ~/.claude/skills/
 ```
 
+### Install Hooks & Commands
+
+```bash
+# Copy hook scripts
+mkdir -p ~/.claude/hooks
+cp hooks/*.sh ~/.claude/hooks/
+chmod +x ~/.claude/hooks/*.sh
+
+# Symlink commands
+mkdir -p ~/.claude/commands
+ln -sf "$(pwd)/commands"/*.md ~/.claude/commands/
+```
+
+Then merge the hook configurations from [`hooks/README.md`](./hooks/README.md) into your `~/.claude/settings.json`.
+
 ### Verify Installation
 
 ```bash
@@ -67,6 +107,7 @@ ls -la ~/.claude/skills/
 # deep-research/
 # mothership/
 # project-learner/
+# sm-trend-analyzer/
 # testing/
 ```
 
@@ -76,15 +117,15 @@ ls -la ~/.claude/skills/
 
 Skills activate automatically through semantic matching:
 
-| You say... | Skill activates |
-|------------|-----------------|
-| "Research how rate limiting works" | deep-research |
-| "Review this code for security issues" | code-review |
-| "Let's brainstorm solutions for..." | brainstormer |
-| "Challenge this proposal" | challenger |
-| "Spawn multiple agents to analyze..." | mothership |
-| "What's the growth strategy here?" | business |
-| "Run the tests and verify" | testing |
+| You say...                             | Skill activates |
+| -------------------------------------- | --------------- |
+| "Research how rate limiting works"     | deep-research   |
+| "Review this code for security issues" | code-review     |
+| "Let's brainstorm solutions for..."    | brainstormer    |
+| "Challenge this proposal"              | challenger      |
+| "Spawn multiple agents to analyze..."  | mothership      |
+| "What's the growth strategy here?"     | business        |
+| "Run the tests and verify"             | testing         |
 
 ### Manual Invocation
 
@@ -101,6 +142,7 @@ Invoke skills explicitly with slash commands:
 ### deep-research
 
 Conducts structured web research with source quality tiers:
+
 - **Tier 1**: Official docs, academic papers, RFCs
 - **Tier 2**: Expert blogs, established tech blogs, high-quality Stack Overflow
 - **Tier 3**: Medium, Dev.to, Reddit (cross-reference required)
@@ -133,12 +175,14 @@ Orchestrates multiple agents for complex tasks:
 ### brainstormer + challenger
 
 Use together for robust ideation:
+
 1. **brainstormer** generates divergent ideas without judgment
 2. **challenger** stress-tests the best ideas with first-principles reasoning
 
 ### project-learner
 
 Captures knowledge from conversations to reduce repeated friction:
+
 - Triggers on user corrections and pattern explanations
 - Proposes minimal CLAUDE.md additions
 - Always requires user approval before changes
@@ -170,13 +214,16 @@ description: Clear description with trigger keywords. Use when...
 ## Worker Briefing
 
 ### Purpose
+
 [Brief summary for multi-agent contexts]
 
 ### Key Patterns
+
 1. [Pattern 1]
 2. [Pattern 2]
 
 ### Completion Checklist
+
 - [ ] [Criterion 1]
 - [ ] [Criterion 2]
 
@@ -193,9 +240,11 @@ description: Clear description with trigger keywords. Use when...
 ## Critical Rules
 
 ### DO
+
 - [Best practice]
 
 ### DON'T
+
 - [Anti-pattern]
 ```
 
@@ -226,6 +275,7 @@ The **mothership** skill enables spawning multiple workers for complex tasks.
 ### Worker Output Requirements
 
 All workers must:
+
 1. Save findings to `artifacts/<worker_name>_findings.md`
 2. Add brief summary to whiteboard
 3. Update status only after artifact is saved
@@ -237,6 +287,7 @@ All workers must:
 ## No MCP Required
 
 These skills use Claude's built-in capabilities:
+
 - Native WebSearch for research
 - Built-in file reading and editing
 - Bash for system operations
@@ -260,4 +311,4 @@ MIT License - Use, modify, and distribute freely.
 
 ---
 
-*Skills extend Claude's abilities. Use them to work faster and think more systematically.*
+_Skills extend Claude's abilities. Use them to work faster and think more systematically._

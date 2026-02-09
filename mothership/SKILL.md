@@ -13,15 +13,18 @@ description: Multi-agent orchestration and dynamic worker spawning. Use for comp
 ## Worker Briefing
 
 ### Purpose
+
 Apply this skill when orchestrating 2+ agents to solve complex problems requiring parallel work or diverse expertise.
 
 ### Key Patterns
+
 1. **Whiteboard-first**: Always create `.claude/missions/<name>/whiteboard.md` before spawning workers
 2. **Skill inheritance**: Include skill summaries inline in worker prompts (subagents don't inherit skills)
 3. **Resource limits**: Spawn 2-4 workers optimal, 6 max; each consumes full API call budget
 4. **Conflict resolution**: Workers must flag contradictions; Mothership resolves before completion
 
 ### Completion Checklist
+
 - [ ] Mission folder and whiteboard created
 - [ ] Workers spawned with clear Definition of Done
 - [ ] All workers reported completion
@@ -35,6 +38,7 @@ Apply this skill when orchestrating 2+ agents to solve complex problems requirin
 **The Mothership is not a single agent—it's an orchestration pattern.**
 
 You (Claude) become the Mothership when this skill activates. You:
+
 1. Decompose complex tasks into worker assignments
 2. Create mission folders with shared whiteboards
 3. Spawn workers with clear context and success criteria
@@ -96,19 +100,25 @@ Custom agents via prompt parameter for specialized tasks.
 
 **Limitation**: Subagents cannot spawn other subagents.
 
-### 2. Antigravity (via Bash)
+### 2. Antigravity (manual handoff)
 
 **Best for**: Browser automation, visual verification, async workflows
 
-```bash
-# Open project in Antigravity
-/Applications/Antigravity.app/Contents/Resources/app/bin/antigravity /path/to/project
+> **Important**: Antigravity cannot currently be launched from the command line programmatically. When a mission requires Antigravity work, the Mothership should:
+>
+> 1. Create the task description and add it to the whiteboard
+> 2. Include the full prompt/instructions in the mission artifacts
+> 3. Notify the user that an Antigravity task is ready for manual pickup
+> 4. The user starts the task in Antigravity themselves
+>
+> Treat Antigravity workers as **async handoffs** — plan the work, document it clearly, then continue with other workers while the user handles the Antigravity portion.
 
+```
 # Antigravity uses .antigravity/rules.md for persistent instructions
 # and .antigravity/workflows/ for reusable task templates
 ```
 
-**Note**: Antigravity agents can autonomously plan, execute, and verify across editor, terminal, and browser.
+**Note**: Antigravity agents can autonomously plan, execute, and verify across editor, terminal, and browser — but must be started by the user.
 
 ### 3. Grok API (via HTTP)
 
@@ -164,51 +174,61 @@ claude --print "Your task..." > output.md 2>&1 &
 **Status**: 🟡 In Progress | ✅ Complete | ❌ Blocked
 
 ## Objective
+
 [Clear statement of what we're trying to achieve]
 
 ## Workers
 
-| Worker | Runtime | Status | Assignment | Last Update |
-|--------|---------|--------|------------|-------------|
-| alpha  | Task    | 🔵 Running | Research authentication patterns | 10:15 |
-| beta   | Task    | ⏳ Pending | Implement auth module | - |
-| gamma  | Grok    | ✅ Done | Analyze competitor X presence | 10:20 |
+| Worker | Runtime | Status     | Assignment                       | Last Update |
+| ------ | ------- | ---------- | -------------------------------- | ----------- |
+| alpha  | Task    | 🔵 Running | Research authentication patterns | 10:15       |
+| beta   | Task    | ⏳ Pending | Implement auth module            | -           |
+| gamma  | Grok    | ✅ Done    | Analyze competitor X presence    | 10:20       |
 
 ## Findings
 
 ### From: alpha (10:15)
+
 - Found 3 authentication patterns in codebase
 - JWT tokens used in /api/auth/
 - Recommendation: Use existing pattern
 
 ### From: gamma (10:20)
+
 - Competitor has 50K followers on X
 - Top hashtags: #web3 #gaming
 - Engagement peaks at 2PM EST
 
 ## Questions
+
 - [ ] @beta: Should we use session or JWT auth? (asked by alpha)
 - [x] @alpha: JWT is preferred per CLAUDE.md (answered by mothership)
 
 ## Decisions
+
 1. **Auth approach**: JWT (decided 10:22)
 2. **API structure**: RESTful with versioning
 
 ## Blockers
+
 - None currently
 
 ## Conflicts
+
 <!-- Workers add conflicting findings here for Mothership resolution -->
-| Finding A | Worker | Finding B | Worker | Resolution |
-|-----------|--------|-----------|--------|------------|
-| Use JWT auth | alpha | Use session auth | beta | Pending |
+
+| Finding A    | Worker | Finding B        | Worker | Resolution |
+| ------------ | ------ | ---------------- | ------ | ---------- |
+| Use JWT auth | alpha  | Use session auth | beta   | Pending    |
 
 **Conflict Resolution Protocol**:
+
 1. Workers: If your finding contradicts another worker's, add to this table
 2. Mothership: Must resolve ALL conflicts before marking mission complete
 3. Resolution options: Choose one, synthesize both, spawn additional worker for tiebreaker
 
 ## Definition of Done
+
 - [ ] All workers reported completion
 - [ ] Findings synthesized
 - [ ] All conflicts resolved
@@ -237,15 +257,15 @@ mkdir -p {mission_path}/artifacts
 
 For each worker, specify:
 
-| Field | Description |
-|-------|-------------|
-| **name** | Unique identifier (alpha, beta, gamma...) |
-| **runtime** | Task, Bash, API, CLI |
-| **assignment** | Clear, specific task description |
-| **context** | What they need to know |
-| **skills** | Which skills to activate (optional) |
-| **definition_of_done** | Explicit success criteria |
-| **whiteboard_path** | Where to report findings |
+| Field                  | Description                               |
+| ---------------------- | ----------------------------------------- |
+| **name**               | Unique identifier (alpha, beta, gamma...) |
+| **runtime**            | Task, Bash, API, CLI                      |
+| **assignment**         | Clear, specific task description          |
+| **context**            | What they need to know                    |
+| **skills**             | Which skills to activate (optional)       |
+| **definition_of_done** | Explicit success criteria                 |
+| **whiteboard_path**    | Where to report findings                  |
 
 ### Step 3: Spawn with Context
 
@@ -257,27 +277,35 @@ For each worker, specify:
 You are worker **[name]** on mission **[mission_name]**.
 
 ### Context
+
 [Relevant background from mission context]
 
 ### Task
+
 [Specific assignment]
 
 ### Skills to Apply
+
 [If relevant: "Apply the code-review skill patterns for security analysis"]
 
 ### Definition of Done
+
 Your task is complete when:
+
 1. [Criterion 1]
 2. [Criterion 2]
 3. [Criterion 3]
 
 ### Reporting
+
 When done:
+
 1. **Save full output** to `.claude/missions/[mission]/artifacts/[name]_findings.md`
 2. **Add brief summary** to whiteboard under "## Findings" with header "### From: [name] ([time])"
 3. **Update status** in the Workers table to ✅ Done
 
 ### Critical Rules
+
 - Focus ONLY on your assigned task
 - Ask questions on the whiteboard if blocked
 - Do NOT spawn additional agents
@@ -320,17 +348,22 @@ When done:
 ### Artifact File Template
 
 # Worker: [name] - [assignment]
+
 ## Summary
+
 [2-3 sentence overview]
 
 ## Key Findings
+
 1. [Finding with evidence/source]
 2. [Finding with evidence/source]
 
 ## Recommendations
+
 - [Actionable recommendation]
 
 ## Open Questions
+
 - [Any unresolved items for Mothership]
 ```
 
@@ -406,10 +439,11 @@ Include relevant skill sections in the worker's prompt:
 ### Skill: Code Review (Summary)
 
 Apply these security checks:
+
 1. SQL injection (parameterized queries)
 2. XSS (output encoding)
 3. CSRF (token validation)
-...
+   ...
 ```
 
 ### Option 2: Skill Reference
@@ -418,6 +452,7 @@ Tell worker to read skill file:
 
 ```markdown
 Before starting, read and apply the patterns from:
+
 - .claude/skills/code-review/SKILL.md
 - Focus on the "Security Checklist" section
 ```
@@ -441,6 +476,7 @@ applying OWASP Top 10 checks and Django security best practices.
 
 ```markdown
 ### Definition of Done
+
 1. ✅ Searched using at least 3 different queries
 2. ✅ Found and documented at least 5 relevant sources
 3. ✅ Summarized key findings in structured format
@@ -452,6 +488,7 @@ applying OWASP Top 10 checks and Django security best practices.
 
 ```markdown
 ### Definition of Done
+
 1. ✅ Code compiles/runs without errors
 2. ✅ Tests pass (or explained why not applicable)
 3. ✅ Changes documented in whiteboard
@@ -464,6 +501,7 @@ applying OWASP Top 10 checks and Django security best practices.
 
 ```markdown
 ### Definition of Done
+
 1. ✅ Data collected from specified sources
 2. ✅ Analysis complete with metrics/counts
 3. ✅ Insights extracted and documented
@@ -484,9 +522,11 @@ applying OWASP Top 10 checks and Django security best practices.
 ## Mission: quest_notification_system
 
 ### Objective
+
 Add notifications when users complete quests
 
 ### Workers Needed
+
 1. **alpha** (Task/Explore): Research existing notification patterns
 2. **beta** (Task/Explore): Analyze quest completion flow
 3. **gamma** (Task): Design notification architecture
@@ -573,6 +613,7 @@ Grok results should be parsed and added to whiteboard by Mothership.
 ## Test UI Change Workflow
 
 ### Steps
+
 1. Start development server
 2. Navigate to changed component
 3. Verify visual appearance
@@ -605,12 +646,12 @@ Grok results should be parsed and added to whiteboard by Mothership.
 
 ### Resource Limits
 
-| Configuration | Recommendation | Reason |
-|--------------|----------------|--------|
-| Concurrent workers | 2-4 optimal, 6 max | Coordination overhead exceeds benefits beyond 6 |
-| Per-worker context | ~200K tokens | Each subagent gets isolated context window |
-| API cost | Linear with workers | Each worker consumes full API call budget |
-| Retry limit | 2 max per task | Avoid infinite loops on persistently failing tasks |
+| Configuration      | Recommendation      | Reason                                             |
+| ------------------ | ------------------- | -------------------------------------------------- |
+| Concurrent workers | 2-4 optimal, 6 max  | Coordination overhead exceeds benefits beyond 6    |
+| Per-worker context | ~200K tokens        | Each subagent gets isolated context window         |
+| API cost           | Linear with workers | Each worker consumes full API call budget          |
+| Retry limit        | 2 max per task      | Avoid infinite loops on persistently failing tasks |
 
 **Cost Consideration**: Spawning 4 workers = 4x the API token cost of a single agent. Plan worker count based on task complexity vs. budget.
 
@@ -679,14 +720,14 @@ mkdir -p .claude/missions/my_mission/artifacts
 
 ### Worker Status Icons
 
-| Icon | Meaning |
-|------|---------|
-| ⏳ | Pending (not started) |
-| 🔵 | Running |
-| ✅ | Complete |
-| ❌ | Blocked |
-| ⚠️ | Needs Attention |
+| Icon | Meaning               |
+| ---- | --------------------- |
+| ⏳   | Pending (not started) |
+| 🔵   | Running               |
+| ✅   | Complete              |
+| ❌   | Blocked               |
+| ⚠️   | Needs Attention       |
 
 ---
 
-*The Mothership doesn't do the work—it orchestrates the work. Your power is coordination, not execution.*
+_The Mothership doesn't do the work—it orchestrates the work. Your power is coordination, not execution._

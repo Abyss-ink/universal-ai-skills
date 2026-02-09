@@ -1,7 +1,8 @@
 ---
 name: testing
-version: 1.0.0
+version: 1.1.0
 description: Test execution, validation, and preliminary debugging. Use when running tests, verifying implementations, validating fixes, or performing initial investigation of failures. Focuses 90% on testing and 10% on preliminary root cause analysis.
+allowed-tools: Bash, Read, Glob, Grep
 ---
 
 # Testing Skill
@@ -13,15 +14,18 @@ description: Test execution, validation, and preliminary debugging. Use when run
 ## Worker Briefing
 
 ### Purpose
+
 Apply this skill when testing implementations, validating fixes, or performing initial failure investigation.
 
 ### Key Patterns
+
 1. **Test before debug**: Run existing tests first; only investigate if tests fail
 2. **Structured validation**: Define expected outcomes before running tests
 3. **Preliminary analysis only**: Identify likely causes, but don't deep-dive into complex fixes
 4. **Clear handoff**: Document findings for debugging/implementation workers
 
 ### Completion Checklist
+
 - [ ] Ran relevant test suite(s)
 - [ ] Documented pass/fail results
 - [ ] For failures: Identified likely root cause
@@ -57,16 +61,17 @@ Testing Skill Scope:
 
 Before running tests, determine:
 
-| Question | Answer |
-|----------|--------|
-| What was changed? | [Files, functions, features] |
-| What tests exist? | [Unit, integration, E2E] |
-| What's the expected outcome? | [Pass criteria] |
-| What environments need testing? | [Local, staging, etc.] |
+| Question                        | Answer                       |
+| ------------------------------- | ---------------------------- |
+| What was changed?               | [Files, functions, features] |
+| What tests exist?               | [Unit, integration, E2E]     |
+| What's the expected outcome?    | [Pass criteria]              |
+| What environments need testing? | [Local, staging, etc.]       |
 
 ### Step 2: Run Tests
 
 **Order of execution**:
+
 1. **Unit tests** (fastest feedback)
 2. **Integration tests** (if unit passes)
 3. **E2E tests** (if integration passes)
@@ -78,23 +83,28 @@ Before running tests, determine:
 ## Test Results: [Feature/Fix Name]
 
 ### Summary
+
 - **Status**: PASS | FAIL | PARTIAL
 - **Tests Run**: X passed, Y failed, Z skipped
 - **Duration**: [time]
 
 ### Passed Tests
+
 - [test_name] - [brief description]
 
 ### Failed Tests
-| Test | Error | Likely Cause |
-|------|-------|--------------|
+
+| Test      | Error           | Likely Cause           |
+| --------- | --------------- | ---------------------- |
 | test_name | [error summary] | [preliminary analysis] |
 
 ### Manual Verification
+
 - [ ] [Check 1] - PASS/FAIL
 - [ ] [Check 2] - PASS/FAIL
 
 ### Recommendations
+
 - [Next steps based on results]
 ```
 
@@ -118,6 +128,7 @@ npm test -- --watch  # Interactive mode
 ```
 
 **What to check**:
+
 - Function returns expected output
 - Edge cases handled
 - Errors raised appropriately
@@ -139,6 +150,7 @@ npm test -- --testPathPattern="integration"
 ```
 
 **What to check**:
+
 - API endpoints return correct responses
 - Database operations succeed
 - Services communicate properly
@@ -160,6 +172,7 @@ npx cypress run
 ```
 
 **What to check**:
+
 - Complete user journeys work
 - UI elements render correctly
 - Forms submit and validate
@@ -174,6 +187,7 @@ npx cypress run
 ### Reading Error Messages
 
 **Error anatomy**:
+
 ```
 1. Exception Type → What went wrong
 2. Message → Why it happened
@@ -183,19 +197,20 @@ npx cypress run
 
 **Quick diagnosis**:
 
-| Error Pattern | Likely Cause | Quick Check |
-|--------------|--------------|-------------|
-| `ImportError` | Missing dependency or path | Check imports, installed packages |
-| `AttributeError` | Wrong object type or typo | Check variable types, spellings |
-| `TypeError` | Wrong argument type/count | Check function signature |
-| `KeyError` / `IndexError` | Missing data | Check data structure contents |
-| `ConnectionError` | Service unavailable | Check service is running |
-| `ValidationError` | Bad input data | Check input format/values |
-| `PermissionError` | Auth issue | Check permissions/credentials |
+| Error Pattern             | Likely Cause               | Quick Check                       |
+| ------------------------- | -------------------------- | --------------------------------- |
+| `ImportError`             | Missing dependency or path | Check imports, installed packages |
+| `AttributeError`          | Wrong object type or typo  | Check variable types, spellings   |
+| `TypeError`               | Wrong argument type/count  | Check function signature          |
+| `KeyError` / `IndexError` | Missing data               | Check data structure contents     |
+| `ConnectionError`         | Service unavailable        | Check service is running          |
+| `ValidationError`         | Bad input data             | Check input format/values         |
+| `PermissionError`         | Auth issue                 | Check permissions/credentials     |
 
 ### Investigation Scope
 
 **DO investigate** (within skill scope):
+
 - Read error message and traceback
 - Check the specific line that failed
 - Look at recent changes to that file
@@ -204,6 +219,7 @@ npx cypress run
 - Confirm dependencies are installed
 
 **DON'T investigate** (escalate these):
+
 - Complex logic bugs requiring deep code analysis
 - Architectural issues spanning multiple systems
 - Race conditions or concurrency problems
@@ -216,22 +232,27 @@ npx cypress run
 ## Failure Analysis: [Test Name]
 
 ### Error Summary
+
 - **Type**: [Exception type]
 - **Message**: [Error message]
 - **Location**: [file:line]
 
 ### Likely Cause
+
 [1-2 sentence hypothesis based on error]
 
 ### Evidence
+
 - [Observation 1 supporting hypothesis]
 - [Observation 2]
 
 ### Recommended Action
+
 - [ ] **Simple fix**: [If fixable in <5 minutes, describe it]
 - [ ] **Escalate**: [If complex, describe what debugging is needed]
 
 ### Confidence Level
+
 [High/Medium/Low] - [Why this confidence level]
 ```
 
@@ -245,22 +266,26 @@ npx cypress run
 ## Feature Validation: [Feature Name]
 
 ### Acceptance Criteria
+
 1. [ ] [Criterion from requirements]
 2. [ ] [Criterion from requirements]
 3. [ ] [Criterion from requirements]
 
 ### Test Evidence
-| Criterion | Test | Result | Notes |
-|-----------|------|--------|-------|
-| 1 | [how tested] | PASS/FAIL | [observations] |
+
+| Criterion | Test         | Result    | Notes          |
+| --------- | ------------ | --------- | -------------- |
+| 1         | [how tested] | PASS/FAIL | [observations] |
 
 ### Edge Cases Tested
+
 - [ ] Empty input
 - [ ] Maximum limits
 - [ ] Invalid data
 - [ ] Concurrent access
 
 ### Verdict
+
 **APPROVED** | **NEEDS FIXES** | **BLOCKED**
 
 [Summary of validation outcome]
@@ -272,21 +297,26 @@ npx cypress run
 ## Fix Validation: [Issue/Bug Reference]
 
 ### Original Issue
+
 [Brief description of the bug]
 
 ### Fix Applied
+
 [What was changed to fix it]
 
 ### Validation Steps
+
 1. [Step to reproduce original bug - should now pass]
 2. [Additional verification step]
 3. [Regression check - related features still work]
 
 ### Results
+
 - Original issue: FIXED | NOT FIXED
 - Regression: NONE | [describe any regressions]
 
 ### Recommendation
+
 [Ready to merge | Needs additional work | Rollback recommended]
 ```
 
@@ -355,15 +385,16 @@ curl -X GET http://localhost:8000/api/endpoint/
 ```markdown
 ## Test Status: [Context]
 
-| Suite | Passed | Failed | Skipped |
-|-------|--------|--------|---------|
-| Unit | X | Y | Z |
-| Integration | X | Y | Z |
-| E2E | X | Y | Z |
+| Suite       | Passed | Failed | Skipped |
+| ----------- | ------ | ------ | ------- |
+| Unit        | X      | Y      | Z       |
+| Integration | X      | Y      | Z       |
+| E2E         | X      | Y      | Z       |
 
 **Overall**: PASS | FAIL
 
 **Failures** (if any):
+
 1. [test_name]: [1-line summary]
 ```
 
@@ -376,7 +407,9 @@ curl -X GET http://localhost:8000/api/endpoint/
 
 **Error**:
 ```
+
 [Full error message/traceback]
+
 ```
 
 **Analysis**:
@@ -393,6 +426,7 @@ curl -X GET http://localhost:8000/api/endpoint/
 ## Critical Rules
 
 ### DO
+
 - Run tests before reporting "it works"
 - Document all test results (pass AND fail)
 - Provide preliminary analysis for failures
@@ -401,6 +435,7 @@ curl -X GET http://localhost:8000/api/endpoint/
 - Include steps to reproduce failures
 
 ### DON'T
+
 - Spend more than 10 minutes on a single failure investigation
 - Attempt complex fixes (that's implementation work)
 - Skip tests because "it looks fine"
@@ -413,6 +448,7 @@ curl -X GET http://localhost:8000/api/endpoint/
 ## Escalation Guidelines
 
 **Escalate when**:
+
 - Root cause is unclear after 10 minutes
 - Fix requires changes to multiple files
 - Issue involves complex business logic
@@ -421,19 +457,24 @@ curl -X GET http://localhost:8000/api/endpoint/
 - You're speculating rather than diagnosing
 
 **Escalation format**:
+
 ```markdown
 ## Escalation: [Issue Summary]
 
 ### What I Found
+
 [Observations and preliminary analysis]
 
 ### What I Tried
+
 [Investigation steps taken]
 
 ### Why Escalating
+
 [Reason this needs deeper investigation]
 
 ### Recommended Next Steps
+
 [Suggestions for debugging approach]
 ```
 
@@ -447,4 +488,4 @@ curl -X GET http://localhost:8000/api/endpoint/
 
 ---
 
-*Good testing catches bugs. Great testing prevents them from reaching production.*
+_Good testing catches bugs. Great testing prevents them from reaching production._

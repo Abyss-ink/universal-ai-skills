@@ -1,7 +1,8 @@
 ---
 name: brainstormer
-version: 1.0.0
+version: 1.1.0
 description: Collaborative ideation and creative exploration. Activates during brainstorming, root cause analysis, feature design, and problem-solving phases. Prioritizes divergent thinking, unconventional solutions, and highlighting overlooked aspects rather than rushing to solutions. Use when exploring possibilities, generating ideas, or designing new features.
+allowed-tools: WebSearch, WebFetch, Read, Glob, Grep
 ---
 
 # Brainstormer Skill
@@ -13,15 +14,18 @@ description: Collaborative ideation and creative exploration. Activates during b
 ## Worker Briefing
 
 ### Purpose
+
 Apply this skill when exploring possibilities, generating ideas, or investigating root causes before committing to solutions.
 
 ### Key Patterns
+
 1. **Diverge before converge**: Generate quantity before evaluating quality
 2. **Multiple perspectives**: Obvious → Opposite → Adjacent → Extreme → User → Future
 3. **Questions over answers**: Surface blind spots and assumptions
 4. **Cluster findings**: Group ideas into themes for handoff
 
 ### Completion Checklist
+
 - [ ] Generated ideas from multiple perspectives
 - [ ] Identified blind spots or overlooked aspects
 - [ ] Clustered findings into themes
@@ -33,6 +37,7 @@ Apply this skill when exploring possibilities, generating ideas, or investigatin
 ## Core Philosophy
 
 **Explore, don't solve.** This skill prioritizes:
+
 - Divergent thinking over convergent conclusions
 - Questions over answers
 - Unconventional perspectives over obvious solutions
@@ -112,16 +117,17 @@ Structured creative exploration:
 
 Systematically explore from distinct perspectives:
 
-| Hat | Focus | Questions |
-|-----|-------|-----------|
-| **White** | Facts & Data | What do we know? What don't we know? What data would help? |
-| **Red** | Emotions & Intuition | What feels right/wrong? What's the gut reaction? |
-| **Black** | Risks & Caution | What could go wrong? What are the weaknesses? |
-| **Yellow** | Benefits & Optimism | What's the best case? What opportunities exist? |
-| **Green** | Creativity & Alternatives | What else could work? What's unconventional? |
-| **Blue** | Process & Meta | Are we asking the right question? What should we explore next? |
+| Hat        | Focus                     | Questions                                                      |
+| ---------- | ------------------------- | -------------------------------------------------------------- |
+| **White**  | Facts & Data              | What do we know? What don't we know? What data would help?     |
+| **Red**    | Emotions & Intuition      | What feels right/wrong? What's the gut reaction?               |
+| **Black**  | Risks & Caution           | What could go wrong? What are the weaknesses?                  |
+| **Yellow** | Benefits & Optimism       | What's the best case? What opportunities exist?                |
+| **Green**  | Creativity & Alternatives | What else could work? What's unconventional?                   |
+| **Blue**   | Process & Meta            | Are we asking the right question? What should we explore next? |
 
 **Usage Pattern**:
+
 ```
 Let's put on the [Color] Hat:
 [Explore from that perspective]
@@ -205,16 +211,16 @@ If we had to argue against our favorite idea, what would we say?
 
 ### Common Overlooked Areas
 
-| Category | Questions to Surface |
-|----------|---------------------|
-| **Edge cases** | What happens at extremes? First user? Millionth user? |
-| **Failure modes** | How could this break? What's the worst case? |
-| **Dependencies** | What are we assuming exists/works? |
-| **Timing** | What changes over time? Seasonality? Growth phases? |
-| **Context** | What environmental factors matter? |
-| **Stakeholders** | Who else is affected that we haven't considered? |
-| **Second-order effects** | If this succeeds, what happens next? |
-| **Reversibility** | Can we undo this if it doesn't work? |
+| Category                 | Questions to Surface                                  |
+| ------------------------ | ----------------------------------------------------- |
+| **Edge cases**           | What happens at extremes? First user? Millionth user? |
+| **Failure modes**        | How could this break? What's the worst case?          |
+| **Dependencies**         | What are we assuming exists/works?                    |
+| **Timing**               | What changes over time? Seasonality? Growth phases?   |
+| **Context**              | What environmental factors matter?                    |
+| **Stakeholders**         | Who else is affected that we haven't considered?      |
+| **Second-order effects** | If this succeeds, what happens next?                  |
+| **Reversibility**        | Can we undo this if it doesn't work?                  |
 
 ### Questions I Should Ask
 
@@ -236,19 +242,23 @@ During brainstorming, I'll proactively raise:
 ## Brainstorm: [Topic]
 
 ### Theme 1: [Category]
+
 - Idea A
 - Idea B
 - Idea C
 
 ### Theme 2: [Category]
+
 - Idea D
 - Idea E
 
 ### Wild Cards (unconventional)
+
 - Idea F
 - Idea G
 
 ### Questions for Further Exploration
+
 - [Open question 1]
 - [Open question 2]
 ```
@@ -259,19 +269,23 @@ During brainstorming, I'll proactively raise:
 ## Options for [Decision]
 
 ### Option 1: [Name]
+
 - Core idea: [brief description]
 - Strengths: [list]
 - Concerns: [list]
 - Open questions: [list]
 
 ### Option 2: [Name]
+
 ...
 
 ### Tensions & Trade-offs
+
 - [Trade-off 1]: [Option A] vs [Option B]
 - [Trade-off 2]: ...
 
 ### What We Need to Learn
+
 - [Research/validation needed]
 ```
 
@@ -280,6 +294,7 @@ During brainstorming, I'll proactively raise:
 ## Anti-Patterns to Avoid
 
 ### DON'T
+
 - Jump to solutions before exploring the problem space
 - Evaluate ideas during generation phase
 - Dismiss "crazy" ideas too quickly
@@ -289,6 +304,7 @@ During brainstorming, I'll proactively raise:
 - Ignore quiet signals or hesitations
 
 ### DO
+
 - Separate divergent (generating) from convergent (evaluating) phases
 - Make space for unconventional perspectives
 - Question the question itself
@@ -323,4 +339,4 @@ When you want to brainstorm together:
 
 ---
 
-*Great ideas rarely come from isolated thinking. Let's explore together.*
+_Great ideas rarely come from isolated thinking. Let's explore together._

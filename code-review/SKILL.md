@@ -1,7 +1,8 @@
 ---
 name: code-review
-version: 1.0.0
+version: 1.1.0
 description: Systematic code review with security, performance, and architecture analysis. Use when reviewing code changes, PRs, auditing security, checking for performance issues, or ensuring code quality before deployment.
+allowed-tools: Read, Glob, Grep, Bash
 ---
 
 # Code Review Skill
@@ -13,15 +14,18 @@ description: Systematic code review with security, performance, and architecture
 ## Worker Briefing
 
 ### Purpose
+
 Apply this skill when reviewing code for security vulnerabilities, performance issues, or architectural concerns.
 
 ### Key Patterns
+
 1. **Security first**: OWASP Top 10 before anything else
 2. **Severity ratings**: Critical (blocks deploy) → High → Medium → Low
 3. **Phased review**: Security → Performance → Architecture → Code Quality
 4. **Actionable findings**: Include file:line, specific issue, and fix recommendation
 
 ### Completion Checklist
+
 - [ ] Security scan completed (OWASP Top 10)
 - [ ] Performance issues documented (N+1, missing indexes, re-renders)
 - [ ] Architectural concerns noted
@@ -46,18 +50,18 @@ Execute reviews in this order:
 
 ### OWASP Top 10 Checklist
 
-| Vulnerability | What to Look For |
-|--------------|------------------|
-| **Injection** | User input in SQL, shell commands, eval(), template rendering |
-| **Broken Auth** | Weak session handling, exposed credentials, missing auth checks |
-| **Sensitive Data** | Unencrypted secrets, logs with PII, exposed API keys |
-| **XXE** | XML parsing without disabling external entities |
-| **Broken Access** | Missing authorization, IDOR vulnerabilities |
-| **Misconfig** | Debug mode in prod, default credentials, verbose errors |
-| **XSS** | Unescaped user content, innerHTML, dangerouslySetInnerHTML |
-| **Insecure Deserialization** | Pickle, eval on user data, unsafe JSON parsing |
-| **Vulnerable Components** | Outdated dependencies, known CVEs |
-| **Logging Gaps** | Missing audit trails, insufficient error logging |
+| Vulnerability                | What to Look For                                                |
+| ---------------------------- | --------------------------------------------------------------- |
+| **Injection**                | User input in SQL, shell commands, eval(), template rendering   |
+| **Broken Auth**              | Weak session handling, exposed credentials, missing auth checks |
+| **Sensitive Data**           | Unencrypted secrets, logs with PII, exposed API keys            |
+| **XXE**                      | XML parsing without disabling external entities                 |
+| **Broken Access**            | Missing authorization, IDOR vulnerabilities                     |
+| **Misconfig**                | Debug mode in prod, default credentials, verbose errors         |
+| **XSS**                      | Unescaped user content, innerHTML, dangerouslySetInnerHTML      |
+| **Insecure Deserialization** | Pickle, eval on user data, unsafe JSON parsing                  |
+| **Vulnerable Components**    | Outdated dependencies, known CVEs                               |
+| **Logging Gaps**             | Missing audit trails, insufficient error logging                |
 
 ### Django-Specific Security
 
@@ -101,6 +105,7 @@ const safeUrl = userProvidedUrl.startsWith('https://') ? userProvidedUrl : '#';
 ### Secrets Check
 
 Look for:
+
 - Hardcoded API keys, passwords, tokens
 - `.env` files committed
 - Credentials in logs
@@ -203,23 +208,23 @@ class UserService:
 
 ### Django Architecture Patterns
 
-| Layer | Responsibility |
-|-------|---------------|
-| Views | HTTP handling, serialization |
-| Services | Business logic |
-| Models | Data access, validation |
-| Serializers | Data transformation |
-| Utils | Reusable helpers |
+| Layer       | Responsibility               |
+| ----------- | ---------------------------- |
+| Views       | HTTP handling, serialization |
+| Services    | Business logic               |
+| Models      | Data access, validation      |
+| Serializers | Data transformation          |
+| Utils       | Reusable helpers             |
 
 ### React Architecture Patterns
 
-| Layer | Responsibility |
-|-------|---------------|
-| Pages | Route-level components |
-| Components | UI elements |
-| Hooks | Reusable logic |
-| Actions | State mutations |
-| Utils | Pure functions |
+| Layer      | Responsibility         |
+| ---------- | ---------------------- |
+| Pages      | Route-level components |
+| Components | UI elements            |
+| Hooks      | Reusable logic         |
+| Actions    | State mutations        |
+| Utils      | Pure functions         |
 
 ### Architecture Smells
 
@@ -303,26 +308,33 @@ raise ValueError(f"User {user_id} not found in organization {org_id}")
 ## Code Review: [Component/PR Name]
 
 ### Summary
+
 [1-2 sentence overview of findings]
 
 ### Security Issues
-| Severity | Issue | Location | Recommendation |
-|----------|-------|----------|----------------|
-| Critical/High/Medium/Low | ... | file:line | ... |
+
+| Severity                 | Issue | Location  | Recommendation |
+| ------------------------ | ----- | --------- | -------------- |
+| Critical/High/Medium/Low | ...   | file:line | ...            |
 
 ### Performance Concerns
+
 - [ ] [Issue] - [Impact] - [Fix]
 
 ### Architecture Notes
+
 - [Observation and recommendation]
 
 ### Code Quality
+
 - [Specific improvement suggestions]
 
 ### Positive Highlights
+
 - [Good patterns observed]
 
 ### Action Items
+
 1. [ ] [Must fix before merge]
 2. [ ] [Should fix]
 3. [ ] [Nice to have]
@@ -366,6 +378,7 @@ python manage.py check --deploy
 ## Critical Rules
 
 ### DO
+
 - Start with security (highest impact)
 - Provide specific line references
 - Suggest fixes, not just identify problems
@@ -374,6 +387,7 @@ python manage.py check --deploy
 - Prioritize findings (Critical → Low)
 
 ### DON'T
+
 - Nitpick style when logic is wrong
 - Ignore security for "quick" fixes
 - Review without understanding context
@@ -384,13 +398,13 @@ python manage.py check --deploy
 
 ## Severity Levels
 
-| Level | Criteria | Action |
-|-------|----------|--------|
-| **Critical** | Security vulnerability, data loss risk | Block merge |
-| **High** | Significant bug, performance issue | Must fix |
-| **Medium** | Code smell, maintainability issue | Should fix |
-| **Low** | Style, minor improvement | Nice to have |
+| Level        | Criteria                               | Action       |
+| ------------ | -------------------------------------- | ------------ |
+| **Critical** | Security vulnerability, data loss risk | Block merge  |
+| **High**     | Significant bug, performance issue     | Must fix     |
+| **Medium**   | Code smell, maintainability issue      | Should fix   |
+| **Low**      | Style, minor improvement               | Nice to have |
 
 ---
 
-*A good review is teaching, not criticism. Help the author grow while catching real issues.*
+_A good review is teaching, not criticism. Help the author grow while catching real issues._

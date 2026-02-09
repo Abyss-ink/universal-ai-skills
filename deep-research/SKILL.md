@@ -1,7 +1,8 @@
 ---
 name: deep-research
-version: 1.0.0
+version: 1.1.0
 description: Conducts comprehensive web research like Perplexity. Use when investigating topics, comparing technologies, finding solutions, understanding how things work, or gathering cited information. Produces research reports with sources, explanations, and optional artifacts (docs, scripts, charts).
+allowed-tools: WebSearch, WebFetch, Read, Glob, Grep, Task
 ---
 
 # Deep Research Skill
@@ -13,15 +14,18 @@ description: Conducts comprehensive web research like Perplexity. Use when inves
 ## Worker Briefing
 
 ### Purpose
+
 Apply this skill when researching topics, comparing technologies, or gathering cited information from the web.
 
 ### Key Patterns
+
 1. **Define before search**: Clarify core question, depth level, and success criteria
 2. **Multi-query approach**: Start broad, narrow based on findings, seek opposing viewpoints
 3. **Source quality tiers**: Official docs > Expert blogs > Community content
 4. **Structured output**: Summary → Key findings → Detailed analysis → Sources
 
 ### Completion Checklist
+
 - [ ] Searched at least 3 different queries
 - [ ] Cross-referenced claims across sources
 - [ ] Cited all sources with URLs
@@ -33,6 +37,7 @@ Apply this skill when researching topics, comparing technologies, or gathering c
 ## When This Skill Applies
 
 Activate for:
+
 - Technical research: "How does WebSocket authentication work?"
 - Comparative analysis: "Compare Redis vs Memcached for session storage"
 - Market research: "What are the main competitors in AI coding assistants?"
@@ -47,6 +52,7 @@ Activate for:
 ### Phase 1: Define & Scope
 
 Before searching, clarify if necessary:
+
 1. **Core Question**: What exactly needs answering?
 2. **Depth Level**: Quick lookup, moderate investigation, or deep dive?
 3. **Output Needs**: Just information? Code examples? Comparison table?
@@ -55,6 +61,7 @@ Before searching, clarify if necessary:
 ### Phase 2: Search Strategy
 
 **Search Patterns**:
+
 ```
 [topic] + [year] + best practices
 [topic] + [framework/language] + implementation
@@ -66,6 +73,7 @@ Before searching, clarify if necessary:
 ```
 
 **Multi-Query Approach**:
+
 - Start broad, then narrow based on initial findings
 - Search for opposing viewpoints to get balanced perspective
 - Look for authoritative sources (official docs, known experts)
@@ -77,20 +85,25 @@ Structure findings as:
 
 ```markdown
 ## Summary
+
 [2-3 sentence answer to the core question]
 
 ## Key Findings
+
 1. [Finding with source]
 2. [Finding with source]
 3. [Finding with source]
 
 ## Detailed Analysis
+
 [In-depth explanation with context]
 
 ## Practical Recommendations
+
 [Actionable advice based on findings]
 
 ## Sources
+
 - [Source 1](url) - [what this source contributed]
 - [Source 2](url) - [what this source contributed]
 ```
@@ -98,6 +111,7 @@ Structure findings as:
 ### Phase 4: Artifacts (Optional)
 
 Create artifacts when useful:
+
 - **Comparison Tables**: Side-by-side feature/tradeoff analysis
 - **Decision Trees**: For complex choices
 - **Code Examples**: Demonstrating concepts
@@ -112,16 +126,19 @@ Create artifacts when useful:
 > **Note**: Search counts below are guidelines, not strict limits. Actual research effort varies based on topic complexity, source availability, and how quickly reliable information is found.
 
 ### Quick Lookup (2-3 searches)
+
 - Single factual question
 - Specific error resolution
 - Documentation lookup
 
 ### Moderate Investigation (5-8 searches)
+
 - Technology comparison
 - Implementation patterns
 - Best practices
 
 ### Deep Dive (10+ searches)
+
 - Architectural decisions
 - Market analysis
 - Complex technical topics
@@ -132,24 +149,28 @@ Create artifacts when useful:
 ## Source Quality Assessment
 
 **Tier 1 - Authoritative**:
+
 - Official documentation
 - Academic papers
 - RFCs and standards
 - Core maintainer blog posts
 
 **Tier 2 - Expert**:
+
 - Known expert blogs (e.g., Martin Fowler, Kent Beck)
 - Well-established tech blogs (e.g., Netflix, Stripe, Cloudflare engineering)
 - High-quality Stack Overflow answers (high votes, accepted)
 - Conference talks from recognized speakers
 
 **Tier 3 - Community**:
+
 - Medium articles (verify author credibility)
 - Dev.to posts
 - Reddit discussions (cross-reference claims)
 - Tutorial sites
 
 **Red Flags**:
+
 - No dates or very old content
 - No author attribution
 - Contradicts official docs without explanation
@@ -166,57 +187,70 @@ Create artifacts when useful:
 ## [Tech A] vs [Tech B]: [Context]
 
 ### Quick Answer
+
 [Recommendation with rationale]
 
 ### Comparison Matrix
-| Aspect | Tech A | Tech B |
-|--------|--------|--------|
-| Performance | ... | ... |
-| Learning Curve | ... | ... |
-| Community/Support | ... | ... |
-| Cost | ... | ... |
-| Best For | ... | ... |
+
+| Aspect            | Tech A | Tech B |
+| ----------------- | ------ | ------ |
+| Performance       | ...    | ...    |
+| Learning Curve    | ...    | ...    |
+| Community/Support | ...    | ...    |
+| Cost              | ...    | ...    |
+| Best For          | ...    | ...    |
 
 ### When to Choose [Tech A]
+
 - [Scenario 1]
 - [Scenario 2]
 
 ### When to Choose [Tech B]
+
 - [Scenario 1]
 - [Scenario 2]
 
 ### Sources
+
 ...
 ```
 
 ### Implementation Research
 
-```markdown
+````markdown
 ## How to [Implement X]
 
 ### Summary
+
 [Brief overview of the approach]
 
 ### Prerequisites
+
 - [Requirement 1]
 - [Requirement 2]
 
 ### Implementation Steps
+
 1. [Step with explanation]
 2. [Step with explanation]
 
 ### Code Example
+
 ```[language]
 [Working code sample]
 ```
+````
 
 ### Common Pitfalls
+
 - [Pitfall 1 and how to avoid]
 - [Pitfall 2 and how to avoid]
 
 ### Sources
+
 ...
-```
+
+````
 
 ### Concept Explanation
 
@@ -241,13 +275,14 @@ Create artifacts when useful:
 
 ### Sources
 ...
-```
+````
 
 ---
 
 ## Critical Rules
 
 ### DO
+
 - Always cite sources with URLs
 - Explain WHY, not just WHAT
 - Note when information might be outdated
@@ -257,6 +292,7 @@ Create artifacts when useful:
 - Create artifacts when they add value
 
 ### DON'T
+
 - Present speculation as fact
 - Rely on a single source for important claims
 - Skip source quality assessment
@@ -297,6 +333,7 @@ Create artifacts when useful:
 ## Integration Notes
 
 This skill works well combined with:
+
 - **Code implementation** after research concludes
 - **Business skill** for market research context
 - **Project-specific skills** for technical decisions in your codebase

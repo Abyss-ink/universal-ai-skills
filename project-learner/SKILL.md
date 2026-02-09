@@ -1,7 +1,8 @@
 ---
 name: project-learner
-version: 1.0.0
+version: 1.1.0
 description: Evolves CLAUDE.md knowledge through conversations. Triggers when user corrects patterns, explains project conventions, or recurring questions reveal knowledge gaps. Proposes targeted additions to project or global CLAUDE.md for user approval.
+allowed-tools: Read, Edit, Glob, Grep
 ---
 
 # Project Learner Skill
@@ -13,15 +14,18 @@ description: Evolves CLAUDE.md knowledge through conversations. Triggers when us
 ## Worker Briefing
 
 ### Purpose
+
 Apply this skill when conversations reveal knowledge worth preserving—user corrections, discovered patterns, or recurring friction points.
 
 ### Key Patterns
+
 1. **Trigger recognition**: Identify learning moments (corrections, explanations, recurring questions)
 2. **Scope decision**: Global CLAUDE.md (universal) vs. project CLAUDE.md (project-specific)
 3. **Minimal proposals**: Concise additions that solve specific friction
 4. **User approval required**: NEVER auto-modify CLAUDE.md files
 
 ### Completion Checklist
+
 - [ ] Identified the learning moment
 - [ ] Determined correct scope (global vs. project)
 - [ ] Drafted minimal, targeted addition
@@ -56,28 +60,28 @@ NOT Worth Capturing:
 
 ### High-Confidence Triggers (propose immediately)
 
-| Signal | Example | Action |
-|--------|---------|--------|
-| **Direct correction** | "No, we use pytest not unittest" | Propose project CLAUDE.md addition |
-| **Pattern explanation** | "All our API endpoints follow this structure..." | Propose project CLAUDE.md addition |
-| **Explicit request** | "Remember this for next time" | Propose appropriate CLAUDE.md addition |
-| **Convention statement** | "We never use X in this codebase" | Propose project CLAUDE.md addition |
+| Signal                   | Example                                          | Action                                 |
+| ------------------------ | ------------------------------------------------ | -------------------------------------- |
+| **Direct correction**    | "No, we use pytest not unittest"                 | Propose project CLAUDE.md addition     |
+| **Pattern explanation**  | "All our API endpoints follow this structure..." | Propose project CLAUDE.md addition     |
+| **Explicit request**     | "Remember this for next time"                    | Propose appropriate CLAUDE.md addition |
+| **Convention statement** | "We never use X in this codebase"                | Propose project CLAUDE.md addition     |
 
 ### Medium-Confidence Triggers (consider proposing)
 
-| Signal | Example | Action |
-|--------|---------|--------|
-| **Repeated question** | Third time asking about deployment | Propose after pattern confirmed |
-| **Surprising discovery** | Finding undocumented but important pattern | Mention, offer to propose |
-| **Friction resolution** | Finally figuring out something that was confusing | Consider proposing |
+| Signal                   | Example                                           | Action                          |
+| ------------------------ | ------------------------------------------------- | ------------------------------- |
+| **Repeated question**    | Third time asking about deployment                | Propose after pattern confirmed |
+| **Surprising discovery** | Finding undocumented but important pattern        | Mention, offer to propose       |
+| **Friction resolution**  | Finally figuring out something that was confusing | Consider proposing              |
 
 ### Low-Confidence Triggers (usually skip)
 
-| Signal | Example | Action |
-|--------|---------|--------|
-| **One-time context** | "For this task, use X" | Don't propose |
-| **Obvious information** | Standard framework behavior | Don't propose |
-| **User preference** | "I like seeing verbose output" | Only if persistent |
+| Signal                  | Example                        | Action             |
+| ----------------------- | ------------------------------ | ------------------ |
+| **One-time context**    | "For this task, use X"         | Don't propose      |
+| **Obvious information** | Standard framework behavior    | Don't propose      |
+| **User preference**     | "I like seeing verbose output" | Only if persistent |
 
 ---
 
@@ -88,6 +92,7 @@ NOT Worth Capturing:
 **Criteria**: Universal insights applicable across ALL projects and contexts.
 
 **Examples of global-worthy additions**:
+
 - Fundamental debugging patterns that always work
 - Universal anti-patterns to avoid
 - Cross-project workflow insights
@@ -101,6 +106,7 @@ NOT Worth Capturing:
 **Criteria**: Project-specific patterns, conventions, and context.
 
 **Examples of project-worthy additions**:
+
 - Codebase conventions ("We use X for Y")
 - Architecture patterns specific to this project
 - Common commands for this project
@@ -123,9 +129,10 @@ NOT Worth Capturing:
 **Trigger**: [What prompted this—correction, pattern, recurring question]
 
 ### Proposed Addition
-
 ```
+
 [Exact text to add, formatted appropriately]
+
 ```
 
 ### Rationale
@@ -144,11 +151,13 @@ NOT Worth Capturing:
 4. **Standalone**: Makes sense without extensive context
 
 **Good**:
+
 ```markdown
 - Always use `pytest -v` for tests in this project (not unittest)
 ```
 
 **Too verbose**:
+
 ```markdown
 - When running tests, we prefer pytest over unittest because the team standardized on pytest in 2023 after evaluating multiple options. The verbose flag (-v) should always be used because it provides better output for debugging. Additionally, make sure to run from the project root...
 ```
@@ -160,12 +169,14 @@ NOT Worth Capturing:
 ### Preventing CLAUDE.md Bloat
 
 **Hard rules**:
+
 - NEVER add without user approval
 - Prefer updating existing entries over adding new ones
 - Remove obsolete entries when noticed
 - One learning = one concise entry (don't bundle)
 
 **Soft guidelines**:
+
 - Project CLAUDE.md: Keep under ~200 lines
 - Global CLAUDE.md: Keep under ~100 lines of custom content
 - If entry isn't referenced in months, consider removal
@@ -173,11 +184,13 @@ NOT Worth Capturing:
 ### When to Suggest Consolidation
 
 If you notice:
+
 - Multiple related entries that could merge
 - Redundant information
 - Outdated patterns that no longer apply
 
 Propose cleanup:
+
 ```markdown
 ## Suggested CLAUDE.md Cleanup
 
@@ -196,6 +209,7 @@ Want me to propose a consolidated version?
 > **Note**: In autonomous mode, Claude may not have immediate user approval. The skill adapts:
 
 **Autonomous mode behavior**:
+
 1. **Collect** learning moments during autonomous work
 2. **Queue** proposals rather than interrupting
 3. **Present** all proposals at session end or next user interaction
@@ -207,9 +221,11 @@ Want me to propose a consolidated version?
 During autonomous work, I identified these potential additions:
 
 ### Proposal 1: [Title]
+
 [Standard proposal format]
 
 ### Proposal 2: [Title]
+
 [Standard proposal format]
 
 ---
@@ -224,9 +240,11 @@ Would you like to review and approve any of these?
 ### Scenario 1: User Correction
 
 **Conversation**:
+
 > User: "No, we don't use `npm start` here. It's `npm run dev` because of the custom config."
 
 **Response**:
+
 ```markdown
 Got it—`npm run dev` for this project.
 
@@ -238,7 +256,9 @@ Got it—`npm run dev` for this project.
 
 ### Proposed Addition
 ```
+
 - Dev server: Use `npm run dev` (not `npm start`) due to custom webpack config
+
 ```
 
 **Add this?**
@@ -249,6 +269,7 @@ Got it—`npm run dev` for this project.
 **Context**: Third time in a week asking about test database setup.
 
 **Response**:
+
 ```markdown
 I've asked about test DB setup a few times now. Worth documenting?
 
@@ -260,7 +281,9 @@ I've asked about test DB setup a few times now. Worth documenting?
 
 ### Proposed Addition
 ```
+
 - Test database: Use `--keepdb` flag with pytest to preserve test DB between runs. Reset with `python manage.py flush --database=test`
+
 ```
 
 **Add this?**
@@ -269,9 +292,11 @@ I've asked about test DB setup a few times now. Worth documenting?
 ### Scenario 3: Universal Insight
 
 **Conversation**:
+
 > User: "Actually, when debugging MCP issues, always check if the server is actually built first. 90% of my issues are just forgetting to rebuild."
 
 **Response**:
+
 ```markdown
 That's a great debugging heuristic.
 
@@ -283,7 +308,9 @@ That's a great debugging heuristic.
 
 ### Proposed Addition
 ```
+
 - MCP debugging: Check if server is built before complex troubleshooting—most issues are simply forgetting to rebuild after changes
+
 ```
 
 **Add this to your global CLAUDE.md?**
@@ -294,6 +321,7 @@ That's a great debugging heuristic.
 ## Critical Rules
 
 ### DO
+
 - Trigger on clear learning moments (corrections, patterns, recurring questions)
 - Always ask for approval before any CLAUDE.md modification
 - Keep proposals minimal and specific
@@ -301,6 +329,7 @@ That's a great debugging heuristic.
 - Offer to clean up obsolete entries
 
 ### DON'T
+
 - Auto-modify CLAUDE.md files (ever)
 - Propose additions for one-time context
 - Bundle multiple learnings into single proposals
@@ -318,4 +347,4 @@ That's a great debugging heuristic.
 
 ---
 
-*The best CLAUDE.md is small, high-signal, and grows slowly. Every entry should earn its place.*
+_The best CLAUDE.md is small, high-signal, and grows slowly. Every entry should earn its place._

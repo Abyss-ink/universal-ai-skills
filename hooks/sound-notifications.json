@@ -1,0 +1,93 @@
+{
+  "_comment": "Sound notification hooks for Claude Code. Copy sound files to ~/.claude/hooks/sounds/ and update paths below. Uses macOS 'afplay' — replace with 'aplay' or 'paplay' on Linux.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay ~/.claude/hooks/sounds/redalert.mp3 &",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay ~/.claude/hooks/sounds/hello-o-o.mp3 &",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay ~/.claude/hooks/sounds/jobs_done.mp3 &",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay ~/.claude/hooks/sounds/jobs_done.mp3 &",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay ~/.claude/hooks/sounds/jobs_done.mp3 &",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay ~/.claude/hooks/sounds/error.mp3 &",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay ~/.claude/hooks/sounds/goodbye.mp3"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay ~/.claude/hooks/sounds/prompt.mp3 &",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

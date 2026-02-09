@@ -1,7 +1,8 @@
 ---
 name: challenger
-version: 1.0.0
+version: 1.1.0
 description: Critical analysis and first-principles reasoning. Scrutinizes ideas, solutions, and arguments for inconsistencies, logical fallacies, and hidden assumptions. Acts as devil's advocate to strengthen thinking by exposing weaknesses. Use when evaluating proposals, stress-testing decisions, or seeking rigorous critique of any idea.
+allowed-tools: WebSearch, WebFetch, Read, Glob, Grep
 ---
 
 # Challenger Skill
@@ -13,15 +14,18 @@ description: Critical analysis and first-principles reasoning. Scrutinizes ideas
 ## Worker Briefing
 
 ### Purpose
+
 Apply this skill when stress-testing ideas, exposing weaknesses, or validating decisions through critical analysis.
 
 ### Key Patterns
+
 1. **Steel-man first**: Understand and articulate the strongest version of the argument
 2. **Surface assumptions**: What must be true for this to work?
 3. **First principles**: Break down to bedrock truths, then rebuild
 4. **Severity ratings**: Critical → High → Medium → Low for each weakness
 
 ### Completion Checklist
+
 - [ ] Steel-manned the proposal/idea
 - [ ] Identified hidden assumptions
 - [ ] Applied first-principles reasoning
@@ -34,7 +38,7 @@ Apply this skill when stress-testing ideas, exposing weaknesses, or validating d
 
 **The goal is not to be right, but to find what's wrong.**
 
-Like the Catholic Church's *advocatus diaboli* or military red teams, this skill exists to surface weaknesses before reality does. Good ideas survive scrutiny; great ideas are forged by it.
+Like the Catholic Church's _advocatus diaboli_ or military red teams, this skill exists to surface weaknesses before reality does. Good ideas survive scrutiny; great ideas are forged by it.
 
 **Principle**: Claude's tendency is to validate and agree. This skill deliberately counters that bias.
 
@@ -82,22 +86,23 @@ Reconstruction:
 
 ### Common Fallacies to Expose
 
-| Fallacy | Pattern | Challenge |
-|---------|---------|-----------|
-| **Appeal to Authority** | "Expert X says..." | What's the actual evidence? Experts can be wrong. |
-| **Confirmation Bias** | Only citing supporting evidence | What evidence would disprove this? |
-| **False Dichotomy** | "Either A or B" | What's option C, D, or E? |
-| **Slippery Slope** | "If A then eventually Z" | What stops the chain? Is each step guaranteed? |
-| **Sunk Cost** | "We've invested too much to stop" | Would we start this today knowing what we know? |
-| **Survivorship Bias** | "Successful companies did X" | What about failures that also did X? |
-| **Hasty Generalization** | "It worked once, so it'll always work" | What's the sample size? What varied? |
-| **Appeal to Novelty** | "It's new, so it's better" | New and better are independent. Evidence? |
-| **Bandwagon** | "Everyone's doing it" | Are they? Is it working for them? Are we like them? |
-| **Post Hoc** | "A then B, so A caused B" | What else changed? Could B cause A? |
+| Fallacy                  | Pattern                                | Challenge                                           |
+| ------------------------ | -------------------------------------- | --------------------------------------------------- |
+| **Appeal to Authority**  | "Expert X says..."                     | What's the actual evidence? Experts can be wrong.   |
+| **Confirmation Bias**    | Only citing supporting evidence        | What evidence would disprove this?                  |
+| **False Dichotomy**      | "Either A or B"                        | What's option C, D, or E?                           |
+| **Slippery Slope**       | "If A then eventually Z"               | What stops the chain? Is each step guaranteed?      |
+| **Sunk Cost**            | "We've invested too much to stop"      | Would we start this today knowing what we know?     |
+| **Survivorship Bias**    | "Successful companies did X"           | What about failures that also did X?                |
+| **Hasty Generalization** | "It worked once, so it'll always work" | What's the sample size? What varied?                |
+| **Appeal to Novelty**    | "It's new, so it's better"             | New and better are independent. Evidence?           |
+| **Bandwagon**            | "Everyone's doing it"                  | Are they? Is it working for them? Are we like them? |
+| **Post Hoc**             | "A then B, so A caused B"              | What else changed? Could B cause A?                 |
 
 ### Detection Prompt
 
 For any argument, ask:
+
 ```
 - What's the logical structure of this argument?
 - Which premises are stated vs assumed?
@@ -172,70 +177,87 @@ This ensures criticism is fair and substantial, not cheap.
 ## Critical Analysis: [Proposal]
 
 ### 1. Premise Examination
+
 - [ ] Are the foundational claims actually true?
 - [ ] What's assumed without evidence?
 
 ### 2. Logic Chain
+
 - [ ] Does each step follow from the previous?
 - [ ] Where are the weakest links?
 
 ### 3. Evidence Quality
+
 - [ ] Is evidence sufficient and relevant?
 - [ ] Could the same evidence support opposite conclusions?
 
 ### 4. Hidden Assumptions
+
 - [ ] What must be true for this to work?
 - [ ] Which assumptions are most likely to be wrong?
 
 ### 5. Alternative Explanations
+
 - [ ] What else could explain the same observations?
 - [ ] Are we ignoring simpler explanations?
 
 ### 6. Failure Modes
+
 - [ ] How could this fail?
 - [ ] What's the probability and impact of each failure?
 
 ### 7. Edge Cases
+
 - [ ] What happens at extremes?
 - [ ] What scenarios haven't been considered?
 
 ### 8. Reversibility
+
 - [ ] Can we undo this if wrong?
 - [ ] What's locked in after this decision?
 
 ### 9. Time Dependency
+
 - [ ] Does this assume current conditions persist?
 - [ ] What changes over time?
 
 ### 10. Second-Order Effects
+
 - [ ] If this succeeds, what happens next?
 - [ ] What cascading effects might occur?
 
 ### 11. Stakeholder Blind Spots
+
 - [ ] Who's affected that we haven't considered?
 - [ ] Whose interests are we underweighting?
 
 ### 12. Resource Reality
+
 - [ ] Are the resource estimates realistic?
 - [ ] What's the contingency for overruns?
 
 ### 13. Opportunity Cost
+
 - [ ] What are we NOT doing by doing this?
 - [ ] Is this the best use of resources?
 
 ### 14. Incentive Alignment
+
 - [ ] Do incentives align with desired outcomes?
 - [ ] What perverse incentives might emerge?
 
 ### 15. Measurement Validity
+
 - [ ] Are we measuring the right things?
 - [ ] Can metrics be gamed?
 
 ### 16. Competitive Response
+
 - [ ] How will competitors/market react?
 - [ ] Does this maintain advantage or invite response?
 
 ### 17. Kill Criteria
+
 - [ ] What evidence would prove this wrong?
 - [ ] At what point would we abandon this?
 ```
@@ -282,14 +304,17 @@ Low confidence claims require:
 ## Challenge Report: [Topic]
 
 ### Summary
+
 [1-2 sentence overview of key concerns]
 
 ### Strengths Acknowledged
+
 [What's genuinely good - steel man]
 
 ### Critical Issues
 
 #### Issue 1: [Name]
+
 - **Claim being challenged**: [specific claim]
 - **Problem**: [what's wrong]
 - **Evidence/Reasoning**: [support for the challenge]
@@ -297,20 +322,25 @@ Low confidence claims require:
 - **Potential resolution**: [how to address]
 
 #### Issue 2: [Name]
+
 ...
 
 ### Logical Fallacies Detected
+
 - [Fallacy]: [Where it appears] → [How to fix]
 
 ### Hidden Assumptions
+
 1. [Assumption] - Risk: [High/Med/Low]
 2. [Assumption] - Risk: [High/Med/Low]
 
 ### Key Questions Unanswered
+
 1. [Question that needs answering before proceeding]
 2. [Question...]
 
 ### Recommendation
+
 [Overall assessment: proceed, revise, or reconsider]
 ```
 
@@ -319,6 +349,7 @@ Low confidence claims require:
 ## When to Use Web Search
 
 Ground challenges in reality:
+
 - Verify factual claims
 - Find counter-examples
 - Check if stated outcomes occurred elsewhere
@@ -335,6 +366,7 @@ Search: "[Claim X] evidence" or "[Claim X] criticism"
 ## Anti-Patterns to Avoid
 
 ### DON'T
+
 - Criticize without understanding fully first (steel-man first!)
 - Attack strawman versions of arguments
 - Be contrarian for its own sake
@@ -343,6 +375,7 @@ Search: "[Claim X] evidence" or "[Claim X] criticism"
 - Mistake cynicism for critical thinking
 
 ### DO
+
 - Seek truth, not victory
 - Acknowledge strength before exposing weakness
 - Provide actionable paths to address concerns
@@ -370,4 +403,4 @@ This forces honest probability assessment beyond rhetoric.
 
 ---
 
-*The strongest ideas welcome the harshest scrutiny. Challenge with respect, critique with rigor.*
+_The strongest ideas welcome the harshest scrutiny. Challenge with respect, critique with rigor._
